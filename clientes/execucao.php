@@ -58,15 +58,47 @@ do{
             break;
 
         case 4:
+            //buscar
+            //1 - ler o id do cliente
+            $idCliente = readline("Informe o ID do cliente: ");
+
+            //2 - buscar o cliente no bd no id pelo dao
+            $cliente = $clienteDAO->buscarPorId($idCliente);
+
+            if ($cliente != null) {
+                print $cliente . "\n";
+
+            }else{
+                print "Cliente não encontrado!";
+            }
+
+            //3- exibir os dados do cliente
+            //3.1- ou mensage que nenhum cliente foi encontrado
 
             break;
 
         case 5:
+            //1 ler o id do cliente para excluir 
+            $id = readline("Informe o ID do cliente: ");
+        
+            //2 validar se o cliente existe (chamar o buscar do dao)
+            $cliente = $clienteDAO->buscarPorId($id);
+            if ($cliente != null) {
+                //3 excluir o cliente do banco de dados(chamar dao)
+                $clienteDAO->excluirCliente($id);
+
+                //4 mensagem que o cliente foi excluido com sucesso
+                print "Cliente excluido com sucesso!\n";
+
+            //2.1 encerrar caso o cliente nao exista
+            }else{
+                print "Cliente não encontrado!";
+            }
 
             break;
 
         case 0:
-            print "Tchau! Obrigado!\n\n";
+            print "Tchau! Obrigada!\n\n";
             break;
 
         default:

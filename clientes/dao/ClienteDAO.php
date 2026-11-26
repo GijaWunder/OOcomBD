@@ -51,6 +51,39 @@ class ClienteDAO{
 
     }
 
+    public function buscarPorId($idCliente){
+        $sql = "SELECT * FROM clientes WHERE id = " . $idCliente;
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+        $dados = $stm->fetchAll();
+
+        //retornar:
+        //null, se nao encontrar um cliente    
+        if (count($dados) == 0) {
+            return null;
+
+        //objeto do cliente encontrado
+        }else{
+            $clientes = $this->mapear($dados);
+            return $clientes[0]; 
+        }   
+
+    }
+
+    public function excluirCliente($idCliente){
+        $sql = "DELETE FROM clientes WHERE id = " . $idCliente;
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+
+    }
+
+
+
+
     private function mapear(array $dados): array{
         $clientes = array();
 
